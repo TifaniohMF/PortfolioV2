@@ -15,10 +15,10 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('portfolio_lang') as Language;
       if (saved === 'en' || saved === 'fr') return saved;
-      // Default to English with easy toggle
-      return 'en';
+      // French is the default; English remains available in the header.
+      return 'fr';
     }
-    return 'en';
+    return 'fr';
   });
 
   useEffect(() => {

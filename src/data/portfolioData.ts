@@ -105,7 +105,7 @@ export const getSkillCategories = (lang: 'en' | 'fr'): SkillCategory[] => [
   {
     id: "languages",
     title: lang === 'fr' ? "Langages & Outils de Calcul" : "Languages & Computing Frameworks",
-    subtitle: lang === 'fr' ? "Développement logiciel scientifique" : "High-performance scientific computing",
+    subtitle: lang === 'fr' ? "Développement logiciel scientifique" : "Scientific software development",
     iconName: "Code2",
     accentColor: "teal",
     items: [

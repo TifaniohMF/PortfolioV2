@@ -1,24 +1,35 @@
-import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import path from 'path';
-import {defineConfig} from 'vite';
+import { fileURLToPath } from 'node:url';
+import { defineConfig } from 'vite';
 
-export default defineConfig(() => {
-  return {
-    plugins: [react(), tailwindcss()],
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
-      },
+const projectRoot = fileURLToPath(new URL('.', import.meta.url));
+
+export default defineConfig(({ command }) => ({
+  plugins: [react()],
+  build: {
+    // Utiliser esbuild plutôt que Lightning CSS, absent sur Android ARM 32 bits.
+    cssMinify: 'esbuild',
+  },
+  resolve: {
+    alias: {
+      '@': projectRoot,
     },
-    // Sur github base: '/PortfolioV2/',
-    base: process.env.VERCEL ? '/' : '/PortfolioV2/',
-    server: {
-     
-      // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
-      hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
-    },
-  };
-});
+  },
+  // En développement, servir directement à la racine.
+  // En production, conserver le chemin GitHub Pages du dépôt.
+  base:
+    command === 'serve'
+      ? '/'
+      : process.env.VERCEL
+        ? '/'
+        : '/PortfolioV2/',
+  build: {
+    // Utiliser esbuild plutôt que Lightning CSS pour le CSS de production.
+    cssMinify: 'esbuild',
+  },
+  server: {
+    host: '0.0.0.0',
+    port: 3000,
+    strictPort: true,
+  },
+}));

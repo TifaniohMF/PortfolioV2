@@ -24,7 +24,7 @@ export const Education: React.FC<EducationProps> = ({ onOpenCV }) => {
               </span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white">
-              {language === 'fr' ? 'Parcours & Cursus Scientifique' : 'Academic Foundation & Coursework'}
+              {language === 'fr' ? 'Formation' : 'Education'}
             </h2>
           </div>
 
@@ -34,7 +34,7 @@ export const Education: React.FC<EducationProps> = ({ onOpenCV }) => {
             className="self-start md:self-auto px-4 py-2 rounded-xl text-xs font-mono font-semibold border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/40 text-sky-900 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/60 flex items-center gap-2 transition-colors shadow-xs"
           >
             <GraduationCap className="w-4 h-4" />
-            <span>{language === 'fr' ? 'Consulter la Fiche CV Complète' : 'View Full Academic CV'}</span>
+            <span>{language === 'fr' ? 'Voir le CV' : 'View Full Academic CV'}</span>
           </button>
         </div>
 

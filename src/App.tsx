@@ -3,7 +3,6 @@ import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { InteractiveMathVisualizer } from './components/InteractiveMathVisualizer';
 import { About } from './components/About';
 import { Skills } from './components/Skills';
 import { Projects } from './components/Projects';
@@ -45,10 +44,7 @@ function PortfolioMain() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-grid-pattern theme-transition text-slate-900 dark:text-slate-100 relative selection:bg-sky-500 selection:text-white">
-      {/* Interactive Canvas Background in top area */}
-      <InteractiveMathVisualizer />
-
+    <div className="min-h-screen flex flex-col theme-transition relative">
       {/* Global Navbar */}
       <Navbar
         onOpenCV={() => setIsCVModalOpen(true)}

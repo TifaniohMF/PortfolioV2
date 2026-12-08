@@ -1,94 +1,80 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@layer base {
-  :root {
-    --bg-main: #071527;
-    --bg-navy: #0b2545;
-    --bg-navy-light: #13315c;
-    --bg-card: #0d2a4e;
-    --bg-card-hover: #133765;
-    --accent-cyan: #38bdf8;
-    --accent-teal: #2dd4bf;
-    --accent-gold: #fbbf24;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
-    --border-color: rgba(56, 189, 248, 0.15);
-  }
-
-  html.light {
-    --bg-main: #f8fafc;
-    --bg-navy: #ffffff;
-    --bg-navy-light: #f1f5f9;
-    --bg-card: #ffffff;
-    --bg-card-hover: #f8fafc;
-    --accent-cyan: #0284c7;
-    --accent-teal: #0d9488;
-    --accent-gold: #d97706;
-    --text-primary: #0f172a;
-    --text-secondary: #334155;
-    --text-muted: #64748b;
-    --border-color: rgba(2, 132, 199, 0.2);
-  }
-
-  body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: var(--bg-main);
-    color: var(--text-primary);
-    overflow-x: hidden;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-  h1, h2, h3, h4, .font-display {
-    font-family: 'Space Grotesk', sans-serif;
-  }
-
-  code, pre, .font-mono {
-    font-family: 'Fira Code', monospace;
-  }
+:root {
+  color-scheme: light;
+  --page: #f7f8fa;
+  --surface: #ffffff;
+  --surface-soft: #f1f4f7;
+  --ink: #17212b;
+  --muted: #65717d;
+  --line: #dce2e8;
+  --accent: #245b83;
+  --accent-soft: #e8f0f6;
+}
+html.dark {
+  color-scheme: dark;
+  --page: #111820;
+  --surface: #18232d;
+  --surface-soft: #202d38;
+  --ink: #edf2f6;
+  --muted: #a5b1bc;
+  --line: #34424e;
+  --accent: #8ab8d8;
+  --accent-soft: #263b4b;
 }
 
-/* Custom subtle scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-main);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--bg-navy-light);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-cyan);
+/* Compatibilité Tailwind 3 : quelques utilitaires utilisés par l'interface. */
+.shadow-xs { box-shadow: 0 1px 2px rgb(15 23 42 / 0.05); }
+.animate-in { animation: toast-enter 300ms ease-out both; }
+.fade-in { opacity: 1; }
+.slide-in-from-bottom-3 { --toast-enter-y: 0.75rem; }
+@keyframes toast-enter {
+  from { opacity: 0; transform: translateY(var(--toast-enter-y, 0.75rem)); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* Math background grid pattern */
-.bg-grid-pattern {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
-}
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; transition: background .2s, color .2s; }
+body, button, input, textarea { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+h1,h2,h3,h4 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
+code,pre,.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+::selection { background: #c9dce9; color: #142331; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--page); }
+::-webkit-scrollbar-thumb { background: #9aa9b5; border-radius: 8px; }
 
-html.light .bg-grid-pattern {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(2, 132, 199, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
-}
+/* Shared visual language: restrained borders, no decorative grids or gradients. */
+.bg-grid-pattern,.bg-dot-pattern { background-image: none !important; }
+main { background: var(--page); }
+section { scroll-margin-top: 80px; }
+section[id] { max-width: 1120px; }
+section[id] > div { gap: 2rem; }
+section[id] h2 { color: var(--ink) !important; font-size: clamp(1.8rem, 3vw, 2.55rem) !important; line-height: 1.12; font-weight: 600; }
+section[id] .text-sky-700, section[id] .text-sky-800, section[id] .dark\:text-sky-400 { color: var(--accent) !important; }
+section[id] .rounded-xl, section[id] .rounded-2xl { border-radius: 8px !important; }
+section[id] .shadow-xs, section[id] .shadow-sm, section[id] .shadow-md, section[id] .shadow-lg { box-shadow: none !important; }
+section[id] .border-slate-300, section[id] .dark\:border-sky-950, section[id] .border-slate-200 { border-color: var(--line) !important; }
+section[id] .bg-white, section[id] .dark\:bg-\[\#071527\] { background-color: var(--surface) !important; }
+section[id] .text-slate-900, section[id] .dark\:text-white { color: var(--ink) !important; }
+section[id] .text-slate-700, section[id] .dark\:text-slate-300 { color: var(--muted) !important; }
 
-.bg-dot-pattern {
-  background-image: radial-gradient(rgba(56, 189, 248, 0.15) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
+header { background: color-mix(in srgb, var(--page) 94%, transparent) !important; border-color: var(--line) !important; box-shadow: none !important; backdrop-filter: blur(12px); }
+header a, header button { border-radius: 5px !important; }
+header .bg-slate-100, header .dark\:bg-\[\#0b2545\] { background: transparent !important; }
+footer { background: var(--surface) !important; border-color: var(--line) !important; }
 
-html.light .bg-dot-pattern {
-  background-image: radial-gradient(rgba(2, 132, 199, 0.2) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
+/* Buttons and links */
+button, a { transition: color .16s ease, background-color .16s ease, border-color .16s ease; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.bg-sky-600 { background-color: #245b83 !important; }
+.hover\:bg-sky-700:hover { background-color: #194563 !important; }
 
-/* Transitions */
-.theme-transition {
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+@media (max-width: 640px) {
+  section[id] { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
+  header { padding-top: .65rem !important; padding-bottom: .65rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

@@ -17,7 +17,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         return savedTheme;
       }
     }
-    return 'dark'; // Default to Deep Navy
+    return 'light'; // Default to the academic light theme
   });
 
   useEffect(() => {

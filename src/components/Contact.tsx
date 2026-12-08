@@ -16,7 +16,7 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast }) => {
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(PERSONAL_INFO.email);
     setCopiedEmail(true);
-    onShowToast(language === 'fr' ? 'Email copié dans le presse-papier !' : 'Email copied to clipboard!');
+    onShowToast(language === 'fr' ? 'Adresse e-mail copiée.' : 'Email copied to clipboard!');
     setTimeout(() => setCopiedEmail(false), 2500);
   };
 
@@ -52,12 +52,12 @@ export const Contact: React.FC<ContactProps> = ({ onShowToast }) => {
             </span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white">
-            {language === 'fr' ? 'Collaborer sur des Projets Scientifiques' : "Let's Connect & Compute"}
+            {language === 'fr' ? 'Me contacter' : "Get in touch"}
           </h2>
           <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-sans max-w-2xl">
             {language === 'fr'
-              ? "Disponible pour des stages académiques, collaborations en calcul haute performance, modélisation mathématique et projets open-source."
-              : "Open for academic internships, high-performance scientific software development, mathematical modeling, and open-source contributions."}
+              ? "Pour une question, une proposition de stage ou un projet, vous pouvez me contacter."
+              : "For questions, internship opportunities or project discussions, feel free to contact me."}
           </p>
         </div>
 

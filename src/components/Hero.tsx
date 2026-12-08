@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
-import { Github, Linkedin, Mail, ArrowRight, GraduationCap, Copy, Check, Terminal, Sparkles, BookOpen, Layers } from 'lucide-react';
+import { ArrowUpRight, Copy, Check, Mail, Github, Linkedin, GraduationCap } from 'lucide-react';
 
 interface HeroProps {
   onOpenCV: () => void;
@@ -10,121 +10,48 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenCV, onShowToast }) => {
   const { language } = useLanguage();
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const fr = language === 'fr';
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(PERSONAL_INFO.email);
-    setCopiedEmail(true);
-    onShowToast(language === 'fr' ? 'Email copié dans le presse-papier !' : 'Email copied to clipboard!');
-    setTimeout(() => setCopiedEmail(false), 2500);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PERSONAL_INFO.email);
+      setCopied(true);
+      onShowToast(fr ? 'Adresse e-mail copiée.' : 'Email address copied.');
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      onShowToast(fr ? 'Copie impossible sur ce navigateur.' : 'Clipboard access is unavailable.');
+    }
   };
 
   return (
-    <section id="top" className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
-      <div className="max-w-5xl mx-auto w-full space-y-8 text-center relative z-10">
-        {/* Academic Affiliation Pill */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border shadow-sm bg-white dark:bg-[#0b2545]/80 border-slate-300 dark:border-sky-500/30">
-          <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-xs font-mono font-semibold text-slate-800 dark:text-sky-300">
-            {PERSONAL_INFO.faculty[language]} — {PERSONAL_INFO.institution[language]}
-          </span>
-        </div>
-
-        {/* Full Name & Title */}
-        <div className="space-y-4">
-          <p className="text-xs sm:text-sm font-mono uppercase tracking-widest text-sky-700 dark:text-sky-400 font-bold">
-            {PERSONAL_INFO.role[language]}
-          </p>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-[1.15]">
+    <section id="top" className="px-4 sm:px-6 lg:px-8 pt-32 pb-20">
+      <div className="max-w-5xl mx-auto">
+        <p className="text-sm font-medium tracking-wide mb-5" style={{ color: 'var(--accent)' }}>
+          {PERSONAL_INFO.location} <span aria-hidden="true">/</span> {fr ? 'Portfolio' : 'Portfolio'}
+        </p>
+        <div className="max-w-4xl">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl leading-[1.04] font-semibold mb-6" style={{ color: 'var(--ink)' }}>
             {PERSONAL_INFO.fullName}
           </h1>
-
-          <p className="text-base sm:text-xl font-mono text-sky-700 dark:text-sky-300 font-semibold tracking-wide">
-            {PERSONAL_INFO.tagline}
-          </p>
-
-          <p className="max-w-2xl mx-auto text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200 font-sans">
-            {PERSONAL_INFO.bio[language]}
+          <p className="text-lg sm:text-2xl leading-relaxed max-w-3xl" style={{ color: 'var(--muted)' }}>
+            {fr
+              ? 'Étudiant en mathématiques appliquées et informatique. Je m’intéresse aux méthodes numériques, aux algorithmes et au développement logiciel.'
+              : 'Applied mathematics and computer science student interested in numerical methods, algorithms and software development.'}
           </p>
         </div>
-
-        {/* Action Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <a
-            href="#projects"
-            className="px-6 py-3 rounded-xl text-xs sm:text-sm font-display font-semibold transition-all flex items-center gap-2 bg-sky-600 hover:bg-sky-700 text-white shadow-lg shadow-sky-600/25 hover:shadow-sky-600/40 hover:-translate-y-0.5"
-          >
-            <span>{language === 'fr' ? 'Explorer mes Projets' : 'Explore Projects'}</span>
-            <ArrowRight className="w-4 h-4" />
+        <div className="flex flex-wrap gap-3 mt-9">
+          <a href="#projects" className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-white" style={{ background: '#245b83', borderRadius: 5 }}>
+            {fr ? 'Voir les projets' : 'View projects'} <ArrowUpRight size={16} />
           </a>
-
-          <button
-            type="button"
-            onClick={onOpenCV}
-            className="px-5 py-3 rounded-xl text-xs sm:text-sm font-display font-semibold transition-all flex items-center gap-2 border border-slate-300 dark:border-sky-500/40 bg-white dark:bg-[#071527] text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-[#0b2545] shadow-sm hover:-translate-y-0.5"
-          >
-            <GraduationCap className="w-4 h-4 text-sky-600 dark:text-sky-400" />
-            <span>{language === 'fr' ? 'Fiche Académique / CV' : 'Academic CV'}</span>
-          </button>
-
-          <a
-            href="#contact"
-            className="px-5 py-3 rounded-xl text-xs sm:text-sm font-display font-semibold transition-all flex items-center gap-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-transparent text-slate-800 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm"
-          >
-            <Mail className="w-4 h-4" />
-            <span>{language === 'fr' ? 'Me Contacter' : 'Contact Me'}</span>
-          </a>
-        </div>
-
-        {/* Social & Contact Bar */}
-        <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-          <a
-            href={PERSONAL_INFO.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-mono border border-slate-300 dark:border-sky-950 bg-white dark:bg-[#071527]/60 text-slate-800 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 shadow-xs transition-colors"
-          >
-            <Github className="w-3.5 h-3.5" />
-            <span>github.com/{PERSONAL_INFO.githubUsername}</span>
-          </a>
-
-          <a
-            href={PERSONAL_INFO.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-mono border border-slate-300 dark:border-sky-950 bg-white dark:bg-[#071527]/60 text-slate-800 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 shadow-xs transition-colors"
-          >
-            <Linkedin className="w-3.5 h-3.5" />
-            <span>LinkedIn</span>
-          </a>
-
-          <button
-            type="button"
-            onClick={handleCopyEmail}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-mono border border-slate-300 dark:border-sky-950 bg-white dark:bg-[#071527]/60 text-slate-800 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-400 shadow-xs transition-colors"
-            title="Click to copy email address"
-          >
-            {copiedEmail ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copiedEmail ? (language === 'fr' ? 'Copié !' : 'Copied!') : PERSONAL_INFO.email}</span>
+          <button type="button" onClick={onOpenCV} className="inline-flex items-center gap-2 px-5 py-3 text-sm border" style={{ borderColor: 'var(--line)', background: 'var(--surface)', color: 'var(--ink)', borderRadius: 5 }}>
+            <GraduationCap size={16} /> {fr ? 'Parcours académique' : 'Academic profile'}
           </button>
         </div>
-
-        {/* Quick Stats Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 max-w-4xl mx-auto">
-          {PERSONAL_INFO.stats.map((stat, idx) => (
-            <div
-              key={idx}
-              className="p-3.5 rounded-xl border bg-white dark:bg-[#071527]/80 border-slate-300 dark:border-sky-950 text-center shadow-xs"
-            >
-              <div className="text-xs sm:text-sm font-bold font-mono text-sky-800 dark:text-sky-300">
-                {stat.value}
-              </div>
-              <div className="text-[11px] text-slate-600 dark:text-slate-400 font-mono mt-0.5 font-medium">
-                {stat.label[language]}
-              </div>
-            </div>
-          ))}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-9 pt-6 border-t text-sm" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}>
+          <a className="inline-flex items-center gap-2 hover:underline" href={PERSONAL_INFO.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub <ArrowUpRight size={13} /></a>
+          <a className="inline-flex items-center gap-2 hover:underline" href={PERSONAL_INFO.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={13} /></a>
+          <button type="button" onClick={copyEmail} className="inline-flex items-center gap-2 hover:underline"><Mail size={16} /> {PERSONAL_INFO.email} {copied ? <Check size={14} /> : <Copy size={13} />}</button>
         </div>
       </div>
     </section>
