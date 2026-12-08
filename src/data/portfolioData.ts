@@ -131,11 +131,11 @@ export const getSkillCategories = (lang: 'en' | 'fr'): SkillCategory[] => [
         tags: ["Typography", "Formulas", "Monographs", "TikZ"]
       },
       {
-        name: "Modern Web & Visualizations",
+        name: "Modern base Web",
         subtext: lang === 'fr'
           ? "Interfaces interactives, visualisations scientifiques sur le Web, HTML5/CSS3, TypeScript & React."
           : "Interactive interfaces, dynamic mathematical graphs, HTML5/CSS3, TypeScript & modern web standards.",
-        tags: ["TypeScript", "Canvas", "Dynamic Graphs"]
+        tags: ["TypeScript", "Css", "Html"]
       }
     ]
   },
@@ -378,198 +378,19 @@ public:
       : "Horner's algorithm evaluates a degree-n polynomial using only n multiplications and n additions."
   },
   {
-    id: "math-archive",
-    title: "MathArchive",
+    id: "L-math",
+    title: "L-math",
     subtitle: lang === 'fr'
-      ? "Notes de cours, fiches LaTeX et exercices"
-      : "Course Notes, LaTeX Documents & Exercises",
+      ? "Bibliothèque mathématiques"
+      : "Mathematics library",
     description: lang === 'fr'
-      ? "Dépôt regroupant des fiches de synthèse en LaTeX, des résumés de cours universitaires et de petits scripts Python/C pour tester des exercices d'arithmétique et d'analyse."
-      : "Personal repository containing LaTeX revision sheets, university course notes, and small Python/C scripts for practicing math and algorithm exercises.",
-    mathTopic: lang === 'fr' ? "Notes & Exercices" : "Notes & Practice",
-    technologies: ["LaTeX"],
-    githubUrl: "https://github.com/TifaniohMF/MathArchive",
-    iconName: "BookOpen",
-    keyFeatures: lang === 'fr' ? [
-      "Fiches de cours et résumés rédigés en LaTeX",
-      "Scripts d'exercices (ex: test de primalité, crible d'Ératosthène)",
-      "Notes sur les démonstrations de cours en mathématiques",
-      "Organisation des révisions universitaires"
-    ] : [
-      "LaTeX summaries and course notes",
-      "Exercise scripts (e.g. prime testing, Sieve of Eratosthenes)",
-      "Mathematical proof notes for university courses",
-      "Study and revision materials"
-    ],
-    formula: "\\forall n \\ge 2, \\quad \\text{crible d'Ératosthène}",
-    complexity: {
-      time: "Scripts de calcul & documents LaTeX",
-      space: "Dépôt GitHub organisé"
-    },
-    sampleCode: {
-      language: "latex",
-      filename: "crible.tex",
-      code: String.raw`\documentclass[a4paper, 12pt, french]{report}
-
-% ========================
-% IMPORTATION DES PACKAGES
-% ========================
-
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[margin=2cm]{geometry}
-\usepackage{lmodern}
-\usepackage{theorem}
-\usepackage{amsfonts, amsmath, amssymb}
-\usepackage{babel}
-
-\pagestyle{headings}
-
-\renewcommand{\familydefault}{\sfdefault}
-
-\theoremstyle{break}
-\theoremheaderfont{\scshape}
-\theorembodyfont{\upshape}
-
-\newtheorem{defin}{Définition}[section]
-\newtheorem{prop}[defin]{Proposition}
-\newtheorem{theo}[defin]{Théorème}
-\newtheorem{coro}[defin]{Corollaire}
-
-
-\title{PROBABILITÉ}
-\author{}
-\date{\today}
-
-\begin{document}
-
-\maketitle
-
-\textbf{PRÉCISION} \\
-Ceci n'est pas à priori un book, cette document est un réceuille de note pour comprendre et approfondir mes connaissances en mathématiques.
-Ce document est crée à partir du language de programmation latex. Même si c'est un note si vous trouvez que cela peut vous être aider que ce soit dans vous exercice ou juste pour comprendre.
-Vous pouvez le consulter et même le télécharger.
-Mais je précise que, j'ai les reformuler moi même selon mes propres compréhension.
-
-\tableofcontents
-
-\chapter{ESPACE PROBABILISÉ}
-
-\section{Vocabulaire}
-
-\begin{center}
-	\begin{tabular}{|p{8cm}|p{3cm}|}
-	\hline
-	Vocabulaire & Notation \\ \hline
-	Résultat possible & $\omega$ \\
-	Tous les résultat possible & $\Omega$ \\
-	Évenement A & A \\
-	Évenement contraire & $A^{c}$ \\
-	Sous ensemble d'évenement & $A \subset \Omega$ \\
-	Événement certain & $\Omega$ \\
-	Évenement impossible & $\emptyset$ \\
-	Évenement A ou B (non exclusif) & $A \cup B$ \\
-	Évenement A et B & $A \cap B$ \\
-	\hline
-\end{tabular}
-\end{center}
-Prénons un exemple, si on lance un dé à 6 face. On a $\omega = 5$, $\Omega = \{1,2,3,4,5,6\}$, $A = \{1,3,5\}$.\\
-On dit que deux évenements sont incompatibles si $A \cap B = \emptyset$.
-
-\section{Probabilité}
-$\mathcal{F} = P(\Omega), \; \mathcal{F}$ est ici une partie de $\Omega$ où $\Omega$ est l'ensemble de tous les résultats possibles. $\mathcal{F}$ est appelé un tribus et ($\mathcal{F}, \Omega$) un espace mesurable.
-
-\begin{defin}
-	Une mesure de probabilité (ou probabilité) est une application P de $\mathcal{F}$ vers [0, 1] qui verifie les conditions suivantes:
-	\begin{enumerate}
-		\item P($\Omega$) = 1 et P($\emptyset$) = 0,
-		\item Soit $(A_{i})_{i \in \mathbb{N}}$ un collection de famille d'évenement finie ou dénombrable. Si les $A_{i}$ sont deux à deux disjoints, on a $P(\displaystyle\bigcup_{i \in  \mathbb{N}}A_{i}) = \displaystyle\sum_{i \in \mathbb{N}} P(A_{i})$ ($\sigma$-additivité)
-	\end{enumerate}
-	Le triplet $(\Omega, \mathcal{F}, P)$ est un espace de probabilité. On dit qu'un probabilité d'un évenement A est presque sûr si $P(A) = 1$, il est négligeable si $P(A)=0$.
-\end{defin} 
-
-\begin{prop}
-	\begin{enumerate}
-		\item $P(A^{c}) = 1 - P(A)$,
-		\item $P(A \cup B) = P(A) + P(B) - P(A \cap B)$,
-		\item Si $A \subset B$, alors $P(A) \leq P(B)$,
-		\item Soit $(A_{i})_{i \in \mathbb{N}}$ une famille d'évenement finie ou dénombrable deux à deux disjoints tel que $\displaystyle\sum_{i \in \mathbb{N}} P(A_{1}) = 1$. On a\\ $P(B) = \displaystyle\sum_{i \in \mathbb{N}} P(A_{i} \cap B)$ (\textbf{Formule de décomposition})
-	\end{enumerate}
-\end{prop}
-\textit{Preuve.}
-\begin{enumerate}
-	\item Montrons que $P(A^{c}) = 1 - P(A)$,\\
-	On sait que $A \cup A^{c} = \Omega$, Comme $A$ et $A^{c}$ sont disjoints. D'après $\sigma$-additivité, on a $P(A \cup A^{c}) = P(A) + P(A^{c})$. Or $P(A \cup A^{c})=P(\Omega)=1$. Donc $P(A^{c}) = 1 - P(A)$.
-	\item Montrons que $P(A \cup B) = P(A) + P(B) - P(A \cap B)$,\\
-		On peut décomposer $A \cup B$ comme suit, $A \cup B = A \cup (B \cap A^{c})$. A et $B \cap A^{c}$ sont disjoints. D'après $\sigma$-additivité, on a $P(A \cup (B \cap A^{c})) = P(A) + P(B \cap A^{c})$. En décomposant aussi B, on a $B = (B \cap A) \cup (B \cup A^{c})$. Par suit, on a $P(B) = P(B \cap A) \cup (B \cup A^{c}) = P(B \cap A) + P(B \cup A^{c})$. On a alors $P(B \cup A^{c}) = P(B) - P(A \cap B)$. D'où $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.
-    \item Montrons que si $A \subset B$, alors $P(A) \leq P(B)$,\\
-     Supposons que $A \subset B$, considérons deux ensembles deux à deux disjoints A et B \textbackslash A. On a $B = A \cup (B \cap A^{c})$ (car par hypothèse $A \cup B = B$). Par suite $P(B) = P(A) + P(B \cap A^{c}$). Comme $P(B \cap A^{c}) \geq 0$. \\Donc on peut en conclure que $P(B)>P(A)$.
-     \item On peut écrire $B = B \cap \Omega =  B \cap (\displaystyle\bigcup_{i \in I} A_{i})$. D'après la distributivité on a $\displaystyle B = \bigcup_{i \in I} (B \cap A_{i})$. 
-     Comme les $A_{i}$ sont deux à deux disjoints alors ($B \cap A_{i}$) sont deux à deux disjoints. Donc on a $P(B) = P(\displaystyle\bigcup_{i} (B \cap A_{i}) = \displaystyle\sum_{i \in I} P(B \cap A_{i}))$.\\
-     D'où $\displaystyle P(B) = \displaystyle\sum_{i \in I} P(B \cap A_{i})$.  \marginpar{$\square$}
-\end{enumerate}
-
-\section{Probabilité sur des ensembles finie ou dénombrable}
-\begin{prop}
-     Pour tout $A \subset \mathcal{F}$, on a $P(A) = \displaystyle\sum_{\omega \in A} P(\{ \omega\})$.
-\end{prop}
-\textit{Preuve.}\\
-A peut s'écrire sous la forme $A = (A \cap \omega)_{\omega \in \Omega} = (A \cap \{\omega\})_{\omega \in A} \cup (A \cap \{\omega\})_{\omega \not\in A}$. Ces deux ensembles sont deux à deux disjoints. Donc d'après $\sigma$-additivité, on a
-$P(A) = P( (A \cap \{\omega\})_{\omega \in A} \cup (A \cap \{\omega\})_{\omega \not\in A}) = P((A \cap \{\omega\})_{\omega \in A}) + P((A \cap \{\omega\})_{\omega \not\in A}) = \displaystyle\sum_{\omega\in A} P(A \cap \{ \omega \}) + \displaystyle\sum_{\omega \not\in A} P(A \cap \{ \omega \}) = \sum_{\omega \in A} P(\{ \omega \})$.\\
-D'où $P(A) = \displaystyle\sum_{\omega \in A} P(\{ \omega\})$.
-
-\begin{defin}
-        $P(\{ \omega \}) = \frac{1}{|\Omega|}$
-\end{defin}
-
-\begin{coro}
-       $P(A) = \frac{|A|}{|\Omega|}$
-\end{coro}
-
-\section{Dénombrement}
-\begin{enumerate}
-       \item Le nombre de permutation de $\{1, 2, \cdots, n\}$ dans lui même est $n!$.
-       \item Le nombre d' arragement $A_{n}^{k} = \displaystyle\frac{n!}{(n-k)!}$.
-       \item Le coefficient binomial $C_{n}^{k} = \displaystyle\frac{n!}{k!(n-k)!}$.
-\end{enumerate}
-
-\section{Probabilité conditionnelle et Indépendance}
-\begin{defin}
-     $P(A | B) = \frac{P(A \cap B)}{P(B)}$
-\end{defin}
-
-\begin{prop}
-\textbf{Formule de décomposition :} $P(A) = P(A | B)P(B) + P(A | B^{c}) P(B^{c})$ \\
-\textbf{Formule de Bayes :} $ P(B | A) = \displaystyle\frac{P(A | B) P(B)}{P(A | B)P(B) + P(A | B^{c}) P(B^{c})}$
-\end{prop}
-
-\begin{defin}
-On dit que deux événements A et B sont indépendants si $P(A \cap B) = P(A)P(B)$
-\end{defin}
-Si deux événements A et B sont indépendants, alors la probabilité conditionnelle devient $P(A|B)=P(A)$.
-
-\chapter{VARIABLES ALÉATOIRES}
-\section{Exemple de loi}
-\subsection*{Loi de Bernouilli de paramètres p}
-$P(X=0) = 1-p$ et $P(X=1)=p$
-
-\subsection*{Loi uniforme}
-$P(X = k)=\displaystyle\frac{1}{N}$.
-
-\subsection*{Loi Binomiale}
-$P(X=k)= \left(\begin{array}{c} n \\ k\end{array}\right) p^{k}(1-p)^{n-k}$.
-
-\subsection*{Loi de poison de paramètres $\lambda$}
-$P(X=k)=e^{-\lambda} \frac{\lambda^{k}}{k!}$
-
-\subsection*{Loi géometrique de paramètres $\lambda$}
-$P(X=k)=(1-\lambda)^{k-1}\lambda$
-\end{document} `
-    },
-    theoreticalNotes: lang === 'fr'
-      ? "Centralise les supports d'apprentissage et les programmes d'entraînement en mathématiques et informatique."
-      : "Centralizes study notes and training code in mathematics and computer science."
-  }
+      ? "Dépôt regroupant divers algorithmes et formule mathématique implémenter en Python, C et C++"
+      : "Repository grouping various algorithms and mathematical formula implement in Python, C and C++",
+    mathTopic: lang === 'fr' ? "Mathematique" : "Mathematics",
+    technologies: ["Python", "C", "C++"],
+    githubUrl: "https://github.com/TifaniohMF/L-math",
+    iconName: "BookOpen"
+   }
 ];
 
 export const getEducationData = (lang: 'en' | 'fr'): EducationItem[] => [
